@@ -40,6 +40,47 @@ app.get('/users/:id', (req, res) => {
 });
 
 
+// 3. POST Route: Create a new user
+app.post('/users', (req, res) => {
+    const { name, age, email } = req.body;
+
+    // Input Validation
+    if (!name || typeof name !== 'string' || name.trim() === '' ) {
+        // 400 Bad Request: Invalid payload structure
+        return res.status(400).json({ 
+            error: "Invalid payload. 'name' is required and must be a string." 
+        });
+    }
+    if (!age || typeof age !== 'number' || age <= 0 ) {
+        // 400 Bad Request: Invalid payload structure
+        return res.status(400).json({ 
+            error: "Invalid payload. 'age' is required and must be a positive number." 
+        });
+    }
+    if (!email || typeof email !== 'string' || !email.includes('@') || !email.includes('.')) {
+        // 400 Bad Request: Invalid payload structure
+        return res.status(400).json({ 
+            error: "Invalid payload. 'email' is required and must be a valid email address." 
+        });
+    }
+
+    const newUser = {
+        id: users.length + 1, // Auto-increment logic
+        name: name,
+        age: age,
+        email: email
+    };
+
+    users.push(newUser);
+
+    // 201 Created: Successful POST resource creation
+    res.status(201).json({
+        message: "Successfully created user",
+        user: newUser
+    });
+});
+
+
 // Start the local server
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
