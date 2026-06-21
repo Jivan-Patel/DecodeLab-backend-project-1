@@ -13,12 +13,16 @@ let users = [
     { id: 4, name: "Virat Kohli", age: 37, email: "virat.kohli@example.com" },    
 ];
 
+// 1. GET Route: Retrieve all users
 app.get('/users', (req, res) => {
     res.status(200).json({
         message: "Successfully retrieved all user's details",
         users: users,
     });
 });
+
+
+
 
 
 // Start the local server
